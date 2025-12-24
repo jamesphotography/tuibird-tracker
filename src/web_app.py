@@ -12,7 +12,7 @@ from datetime import datetime
 import json
 import markdown
 from geopy.geocoders import Nominatim
-from geopy.exc import GeocoderTimedOut, GeocoderServiceError
+from geopy.exc import GeocoderTimedOut, GeocoderServiceError, GeocoderInsufficientPrivileges
 import time
 import secrets
 from flask_wtf.csrf import CSRFProtect
@@ -327,32 +327,10 @@ def get_geolocator():
     """获取全局 Geolocator 单例"""
     global _geolocator
     if _geolocator is None:
-        # 使用更详细的 user_agent,符合 OpenStreetMap 使用政策
-        # 添加超时设置和重试机制,提高在云环境(如 Render)中的连接成功率
-        from geopy.adapters import RequestsAdapter
-        from requests.adapters import HTTPAdapter
-        from urllib3.util.retry import Retry
-
-        # 配置重试策略
-        retry_strategy = Retry(
-            total=3,  # 总共重试3次
-            backoff_factor=1,  # 重试间隔: 1s, 2s, 4s
-            status_forcelist=[429, 500, 502, 503, 504],  # 这些状态码会触发重试
-            allowed_methods=["HEAD", "GET", "OPTIONS", "POST"]  # 允许重试的HTTP方法
-        )
-
-        # 创建自定义适配器工厂
-        def adapter_factory(proxies=None, ssl_context=None):
-            adapter = RequestsAdapter(proxies=proxies, ssl_context=ssl_context)
-            # 为 HTTP 和 HTTPS 设置重试策略
-            http_adapter = HTTPAdapter(max_retries=retry_strategy)
-            adapter.session.mount("http://", http_adapter)
-            adapter.session.mount("https://", http_adapter)
-            return adapter
-
+        # 使用简单配置，符合 OpenStreetMap 使用政策
+        # 注意：自定义 adapter_factory 会导致 Nominatim 返回 403 错误
         _geolocator = Nominatim(
-            user_agent="TuiBird_Tracker/1.0 (https://github.com/jameszhenyu/tuibird-tracker; tuibird@example.com)",
-            adapter_factory=adapter_factory,
+            user_agent="TuiBird_Tracker/1.0 (https://github.com/jameszhenyu/tuibird-tracker)",
             timeout=15
         )
     return _geolocator
@@ -1310,10 +1288,14 @@ def api_track():
 
                 else:
                     # 如果不是坐标，尝试地理编码（地点名称转坐标）
-                    location = geolocator.geocode(gps_location, country_codes='au', timeout=10)
+                    try:
+                        location = geolocator.geocode(gps_location, country_codes='au', timeout=10)
 
-                    if not location:
-                        location = geolocator.geocode(gps_location, timeout=10)
+                        if not location:
+                            location = geolocator.geocode(gps_location, timeout=10)
+                    except GeocoderInsufficientPrivileges:
+                        # Nominatim 服务返回 403，可能是限流或服务拒绝
+                        return jsonify({'error': '地理编码服务暂时不可用（403），请直接输入 GPS 坐标（如：-12.4634, 130.8456）'}), 503
 
                     if not location:
                         return jsonify({'error': '无法识别该地点，请输入有效的GPS坐标或地点名称'}), 400
