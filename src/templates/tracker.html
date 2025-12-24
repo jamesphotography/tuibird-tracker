@@ -464,6 +464,120 @@
     border-color: #f5c6cb;
     color: #721c24;
 }
+
+/* ==================== Tracker 页面移动端优化 ==================== */
+@media (max-width: 768px) {
+    .tracker-container {
+        padding: 0 0.5rem;
+    }
+
+    .page-title {
+        font-size: 1.75rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .tracker-card {
+        padding: 1.25rem;
+    }
+
+    /* 模式选择按钮垂直堆叠 */
+    .mode-buttons {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+    }
+
+    .mode-btn {
+        padding: 1.25rem;
+    }
+
+    .mode-btn i {
+        font-size: 1.5rem;
+    }
+
+    /* 表单行垂直堆叠 */
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    /* 输入框与按钮组合垂直堆叠 */
+    .input-with-button {
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    .input-with-button .btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    /* 操作按钮垂直堆叠 */
+    .action-buttons {
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    .action-buttons .btn {
+        width: 100%;
+    }
+
+    /* 查询参数区域 */
+    .query-params {
+        margin: 1.5rem 0;
+    }
+
+    /* 已选物种标签换行优化 */
+    .selected-list {
+        gap: 0.5rem;
+    }
+
+    .selected-tag {
+        font-size: 0.85rem;
+        padding: 0.4rem 0.75rem;
+    }
+
+    /* 搜索结果优化 */
+    .search-result-item {
+        padding: 0.875rem 1rem;
+    }
+
+    /* 结果摘要移动端 */
+    .summary-card {
+        flex-direction: column;
+        padding: 1.25rem;
+        gap: 1rem;
+    }
+
+    .summary-icon {
+        font-size: 2rem;
+    }
+
+    .summary-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .stat-item {
+        padding: 0.75rem;
+    }
+
+    .stat-value {
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .tracker-card {
+        padding: 1rem;
+    }
+
+    .mode-btn {
+        padding: 1rem;
+    }
+
+    .summary-stats {
+        grid-template-columns: 1fr;
+    }
+}
 </style>
 {% endblock %}
 

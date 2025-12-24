@@ -1,20 +1,30 @@
 /* ==================== 全局样式 ==================== */
 :root {
-    --primary-color: #2C3E50;      /* 深灰蓝 - 沉稳专业 */
-    --secondary-color: #546E7A;    /* 中性灰蓝 - 优雅内敛 */
-    --accent-color: #66BB6A;       /* 柔和绿 - 自然清新 */
-    --background-color: #F5F7FA;   /* 极浅灰 - 高级背景 */
+    --primary-color: #2C3E50;
+    /* 深灰蓝 - 沉稳专业 */
+    --secondary-color: #546E7A;
+    /* 中性灰蓝 - 优雅内敛 */
+    --accent-color: #66BB6A;
+    /* 柔和绿 - 自然清新 */
+    --background-color: #F5F7FA;
+    /* 极浅灰 - 高级背景 */
     --card-bg: #FFFFFF;
-    --text-dark: #263238;          /* 炭黑 - 高级质感 */
-    --text-light: #90A4AE;         /* 柔灰 - 低调优雅 */
-    --border-color: #ECEFF1;       /* 浅灰边框 - 精致分隔 */
-    --success-color: #66BB6A;      /* 成功绿 */
-    --warning-color: #FFA726;      /* 警告橙 */
-    --danger-color: #EF5350;       /* 错误红 */
+    --text-dark: #263238;
+    /* 炭黑 - 高级质感 */
+    --text-light: #90A4AE;
+    /* 柔灰 - 低调优雅 */
+    --border-color: #ECEFF1;
+    /* 浅灰边框 - 精致分隔 */
+    --success-color: #66BB6A;
+    /* 成功绿 */
+    --warning-color: #FFA726;
+    /* 警告橙 */
+    --danger-color: #EF5350;
+    /* 错误红 */
 
-    --shadow-sm: 0 2px 8px rgba(0,0,0,0.04);
-    --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
-    --shadow-lg: 0 8px 24px rgba(0,0,0,0.12);
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
 
     --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -51,7 +61,7 @@ a:hover {
     backdrop-filter: blur(20px);
     color: white;
     padding: 1rem 0;
-    box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
     position: sticky;
     top: 0;
     z-index: 1000;
@@ -81,7 +91,7 @@ a:hover {
 
 .version {
     font-size: 0.75rem;
-    background: rgba(255,255,255,0.2);
+    background: rgba(255, 255, 255, 0.2);
     padding: 0.2rem 0.5rem;
     border-radius: 12px;
 }
@@ -158,9 +168,10 @@ a:hover {
 
 /* ==================== 移动端响应式设计 ==================== */
 @media (max-width: 768px) {
+
     /* 显示汉堡菜单按钮 */
     .nav-toggle {
-        display: flex;
+        display: flex !important;
     }
 
     /* 导航菜单移动端样式 */
@@ -168,7 +179,7 @@ a:hover {
         position: fixed;
         top: 60px;
         right: -100%;
-        width: 250px;
+        width: 280px;
         height: calc(100vh - 60px);
         background: rgba(44, 62, 80, 0.98);
         backdrop-filter: blur(20px);
@@ -178,6 +189,7 @@ a:hover {
         box-shadow: -2px 0 20px rgba(0, 0, 0, 0.3);
         transition: right 0.3s ease;
         overflow-y: auto;
+        z-index: 1000;
     }
 
     .nav-menu.active {
@@ -193,6 +205,8 @@ a:hover {
         padding: 1rem 1.5rem;
         border-radius: 0;
         justify-content: flex-start;
+        min-height: 48px;
+        /* 触摸友好的高度 */
     }
 
     .nav-link.active::before {
@@ -216,10 +230,25 @@ a:hover {
     /* 主页英雄区移动端优化 */
     .hero-section {
         padding: 2rem 1rem;
+        border-radius: 12px;
     }
 
-    .hero-section h1 {
+    .hero-section h1,
+    .hero-title {
         font-size: 1.8rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1rem;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    .hero-buttons .btn {
+        width: 100%;
     }
 
     /* 卡片网格移动端优化 */
@@ -228,23 +257,66 @@ a:hover {
         gap: 1rem;
     }
 
+    /* 统计卡片移动端 */
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.75rem;
+    }
+
+    .stat-card {
+        padding: 1rem 0.75rem;
+    }
+
+    .stat-number {
+        font-size: 1.75rem;
+    }
+
+    .stat-label {
+        font-size: 0.8rem;
+    }
+
+    /* 引导步骤移动端 */
+    .guide-steps {
+        flex-direction: column;
+    }
+
+    .step-arrow {
+        transform: rotate(90deg);
+    }
+
     /* 页脚移动端优化 */
     .footer {
         padding: 1.5rem 0;
         font-size: 0.9rem;
     }
 
+    .footer-container {
+        padding: 0 1rem;
+    }
+
     /* 表单移动端优化 */
     .form-group input,
     .form-group select,
     .form-group textarea {
-        font-size: 16px; /* 防止 iOS 自动缩放 */
+        font-size: 16px;
+        /* 防止 iOS 自动缩放 */
+    }
+
+    .form-control {
+        padding: 0.875rem 1rem;
     }
 
     .btn {
-        padding: 0.75rem 1.25rem;
+        padding: 0.875rem 1.25rem;
         font-size: 1rem;
-        min-height: 44px; /* iOS 最小可点击区域 */
+        min-height: 48px;
+        /* 触摸友好的最小高度 */
+        width: 100%;
+    }
+
+    .btn-sm {
+        min-height: 44px;
+        padding: 0.625rem 1rem;
     }
 
     /* 卡片移动端优化 */
@@ -259,12 +331,61 @@ a:hover {
 
     /* 模态框移动端优化 */
     .bird-modal-content {
-        margin: 10% 5%;
-        max-width: 95%;
+        margin: 5% 3%;
+        max-width: 94%;
+        max-height: 90vh;
     }
 
     .bird-modal-body {
         padding: 1rem;
+    }
+
+    .bird-modal-header {
+        padding: 1rem;
+    }
+
+    .bird-modal-header h2 {
+        font-size: 1.25rem;
+    }
+
+    /* 页面标题移动端 */
+    .page-title {
+        font-size: 1.75rem !important;
+        gap: 0.5rem !important;
+    }
+}
+
+/* ==================== 小屏幕额外优化 (< 480px) ==================== */
+@media (max-width: 480px) {
+    .nav-menu {
+        width: 100%;
+        right: -100%;
+    }
+
+    .hero-title {
+        font-size: 1.5rem;
+    }
+
+    .stat-card {
+        padding: 0.75rem 0.5rem;
+    }
+
+    .stat-number {
+        font-size: 1.5rem;
+    }
+
+    .feature-card {
+        padding: 1.25rem;
+    }
+
+    .feature-icon {
+        width: 50px;
+        height: 50px;
+        font-size: 1.5rem;
+    }
+
+    .container {
+        padding: 0.75rem;
     }
 }
 
@@ -623,71 +744,36 @@ select.form-control {
     text-decoration: underline;
 }
 
-/* ==================== 响应式设计 ==================== */
-@media (max-width: 768px) {
-    .nav-container {
-        flex-direction: column;
-        gap: 1rem;
-    }
-
-    .nav-menu {
-        flex-direction: column;
-        width: 100%;
-    }
-
-    .nav-link {
-        justify-content: center;
-    }
-
-    .hero-title {
-        font-size: 2rem;
-    }
-
-    .hero-subtitle {
-        font-size: 1rem;
-    }
-
-    .features-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .stats-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 0.75rem;
-    }
-
-    .stat-card {
-        padding: 1rem 0.75rem;
-    }
-
-    .stat-number {
-        font-size: 1.75rem;
-    }
-
-    .stat-label {
-        font-size: 0.8rem;
-    }
-
-    .guide-steps {
-        flex-direction: column;
-    }
-
-    .step-arrow {
-        transform: rotate(90deg);
-    }
-}
+/* ==================== 响应式设计（已合并到上方移动端响应式区块） ==================== */
 
 /* ==================== 工具类 ==================== */
 .text-center {
     text-align: center;
 }
 
-.mt-1 { margin-top: 0.5rem; }
-.mt-2 { margin-top: 1rem; }
-.mt-3 { margin-top: 1.5rem; }
-.mb-1 { margin-bottom: 0.5rem; }
-.mb-2 { margin-bottom: 1rem; }
-.mb-3 { margin-bottom: 1.5rem; }
+.mt-1 {
+    margin-top: 0.5rem;
+}
+
+.mt-2 {
+    margin-top: 1rem;
+}
+
+.mt-3 {
+    margin-top: 1.5rem;
+}
+
+.mb-1 {
+    margin-bottom: 0.5rem;
+}
+
+.mb-2 {
+    margin-bottom: 1rem;
+}
+
+.mb-3 {
+    margin-bottom: 1.5rem;
+}
 
 .text-muted {
     color: var(--text-light);
@@ -744,8 +830,13 @@ select.form-control {
 }
 
 @keyframes spin {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
 }
 
 .loading-text {
@@ -767,6 +858,7 @@ select.form-control {
         opacity: 0;
         transform: scale(0.95);
     }
+
     to {
         opacity: 1;
         transform: scale(1);
